@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Study Chatbot — Your intelligent study companion for CS, Math, Physics, Chemistry, and Programming." />
+  <meta name="keywords" content="AI chatbot, study assistant, NLP, Java chatbot, computer science, mathematics" />
+  <meta name="author" content="AI Study Chatbot Project" />
+  <title>AI Study Chatbot — Your Smart Study Companion</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-mode">
+
+  <!-- ────────────── SIDEBAR ────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="bot-avatar-large">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" fill="url(#grad1)"/>
+          <circle cx="14" cy="17" r="3" fill="white" opacity="0.9"/>
+          <circle cx="26" cy="17" r="3" fill="white" opacity="0.9"/>
+          <rect x="13" y="25" width="14" height="3" rx="1.5" fill="white" opacity="0.8"/>
+          <defs>
+            <linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#6C63FF"/>
+              <stop offset="100%" stop-color="#3ECFCF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="bot-info">
+        <h2>StudyBot AI</h2>
+        <span class="status-indicator online">● Online</span>
+      </div>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="sidebar-section">
+      <h3 class="sidebar-label">📚 Filter by Subject</h3>
+      <div class="category-list" id="categoryList">
+        <button class="category-chip active" data-category="" id="cat-all">All Topics</button>
+        <button class="category-chip" data-category="CS" id="cat-cs">💻 Computer Science</button>
+        <button class="category-chip" data-category="Math" id="cat-math">📐 Mathematics</button>
+        <button class="category-chip" data-category="Physics" id="cat-physics">⚡ Physics</button>
+        <button class="category-chip" data-category="Chemistry" id="cat-chemistry">🧪 Chemistry</button>
+        <button class="category-chip" data-category="GK" id="cat-gk">🌍 General Knowledge</button>
+        <button class="category-chip" data-category="Programming" id="cat-programming">👨‍💻 Programming</button>
+      </div>
+    </div>
+
+    <!-- Quick Questions -->
+    <div class="sidebar-section">
+      <h3 class="sidebar-label">⚡ Quick Questions</h3>
+      <div class="quick-questions" id="quickQuestions">
+        <button class="quick-btn" id="qq1" onclick="sendQuickQuestion('What is a linked list?')">What is a linked list?</button>
+        <button class="quick-btn" id="qq2" onclick="sendQuickQuestion('Explain OOP principles')">Explain OOP principles</button>
+        <button class="quick-btn" id="qq3" onclick="sendQuickQuestion('What is Big O notation?')">What is Big O notation?</button>
+        <button class="quick-btn" id="qq4" onclick="sendQuickQuestion('What is Newton law of motion?')">Newton's laws of motion</button>
+        <button class="quick-btn" id="qq5" onclick="sendQuickQuestion('What is differentiation?')">What is differentiation?</button>
+        <button class="quick-btn" id="qq6" onclick="sendQuickQuestion('What is machine learning?')">What is machine learning?</button>
+      </div>
+    </div>
+
+    <!-- Session Stats -->
+    <div class="sidebar-section stats-section">
+      <h3 class="sidebar-label">📊 Session Stats</h3>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="messageCount">0</span>
+          <span class="stat-label">Messages</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="matchRate">—</span>
+          <span class="stat-label">Match Rate</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        <span id="themeIcon">☀️</span>
+        <span id="themeText">Light Mode</span>
+      </button>
+      <button class="clear-btn" id="clearBtn" onclick="clearChat()">🗑️ Clear Chat</button>
+    </div>
+  </aside>
+
+  <!-- ────────────── MAIN CHAT AREA ────────────── -->
+  <main class="chat-container">
+
+    <!-- Header -->
+    <header class="chat-header">
+      <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="header-info">
+        <div class="header-avatar">
+          <svg viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" fill="url(#hg1)"/>
+            <circle cx="10" cy="12" r="2.2" fill="white" opacity="0.9"/>
+            <circle cx="18" cy="12" r="2.2" fill="white" opacity="0.9"/>
+            <rect x="9" y="18" width="10" height="2" rx="1" fill="white" opacity="0.8"/>
+            <defs>
+              <linearGradient id="hg1" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#6C63FF"/>
+                <stop offset="100%" stop-color="#3ECFCF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">StudyBot AI</h1>
+          <p class="header-subtitle">Powered by NLP · Java Spring Boot</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="confidence-badge" id="confidenceBadge" style="display:none;">
+          <span>Score: </span><span id="lastScore">—</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Messages Area -->
+    <div class="messages-area" id="messagesArea" role="log" aria-live="polite">
+
+      <!-- Welcome message -->
+      <div class="message bot-message" id="welcomeMsg">
+        <div class="message-avatar bot-avatar">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="11" fill="url(#wg1)"/>
+            <circle cx="8.5" cy="10" r="1.8" fill="white" opacity="0.9"/>
+            <circle cx="15.5" cy="10" r="1.8" fill="white" opacity="0.9"/>
+            <rect x="8" y="15" width="8" height="1.8" rx="0.9" fill="white" opacity="0.8"/>
+            <defs>
+              <linearGradient id="wg1" x1="0" y1="0" x2="24" y2="24">
+                <stop offset="0%" stop-color="#6C63FF"/>
+                <stop offset="100%" stop-color="#3ECFCF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="message-content">
+          <div class="message-bubble">
+            <p>👋 <strong>Hello! I'm StudyBot AI</strong> — your intelligent study companion!</p>
+            <p>I can help you with:</p>
+            <ul>
+              <li>💻 <strong>Computer Science</strong> — Algorithms, Data Structures, OS, DBMS</li>
+              <li>📐 <strong>Mathematics</strong> — Calculus, Statistics, Linear Algebra</li>
+              <li>⚡ <strong>Physics</strong> — Mechanics, Thermodynamics, Electricity</li>
+              <li>🧪 <strong>Chemistry</strong> — Periodic Table, Chemical Bonds, Reactions</li>
+              <li>🌍 <strong>General Knowledge</strong> — History, Geography, Science</li>
+              <li>👨‍💻 <strong>Programming</strong> — Java, Python, SQL, Web Dev, ML, NLP</li>
+            </ul>
+            <p>Type your question below or use the <strong>Quick Questions</strong> in the sidebar! 🚀</p>
+          </div>
+          <span class="message-time">Just now</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Typing Indicator (hidden by default) -->
+    <div class="typing-indicator" id="typingIndicator" style="display:none;">
+      <div class="message-avatar bot-avatar small">
+        <svg viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" fill="url(#tg1)"/>
+          <circle cx="7" cy="9" r="1.5" fill="white" opacity="0.9"/>
+          <circle cx="13" cy="9" r="1.5" fill="white" opacity="0.9"/>
+          <rect x="6.5" y="13" width="7" height="1.5" rx="0.75" fill="white" opacity="0.8"/>
+          <defs>
+            <linearGradient id="tg1" x1="0" y1="0" x2="20" y2="20">
+              <stop offset="0%" stop-color="#6C63FF"/>
+              <stop offset="100%" stop-color="#3ECFCF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="typing-bubble">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <footer class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          class="message-input"
+          placeholder="Ask me anything about CS, Math, Physics, Chemistry, GK or Programming..."
+          rows="1"
+          maxlength="500"
+          aria-label="Type your message"
+        ></textarea>
+        <div class="input-controls">
+          <span class="char-counter" id="charCounter">0/500</span>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+    </footer>
+  </main>
+
+  <!-- ────────────── TOAST NOTIFICATION ────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ────────────── MODAL (FAQ Detail) ────────────── -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" id="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" id="modalClose" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.log
+.env
+.env.*.local
